@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ tính lương & Quản lý ngày công</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <h2>Bảng Tính Lương Của Bạn</h2>
+        
+        <div class="monthly-summary">
+            <h3>Tổng Lương Tháng <span id="month-display"></span></h3>
+            <p class="total-amount"><span id="monthly-total-salary">0</span> VNĐ</p>
+        </div>
+
+        <form id="salary-form">
+            <div class="form-group date-picker-group">
+                <label for="date-picker">Chọn ngày làm việc:</label>
+                <div class="date-controls">
+                    <input type="date" id="date-picker" required>
+                    <button type="button" id="btn-today" class="btn-info">Hiện tại</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="hourly-wage">Mức lương / Giờ:</label>
+                <select id="hourly-wage" required>
+                    <option value="23000">23.000 VNĐ</option>
+                    <option value="25000" selected>25.000 VNĐ</option>
+                    <option value="26000">26.000 VNĐ</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="shift">Chọn ca làm việc (Chỉ 1 lần/ngày/ca):</label>
+                <select id="shift" required>
+                    <option value="ca1" data-hours="5">Ca 1: 9h00 - 14h00 (5 giờ)</option>
+                    <option value="ca2" data-hours="6">Ca 2: 16h00 - 22h00 (6 giờ)</option>
+                    <option value="custom">Ca 3: Tự điền thời gian (00:00 - 23:59)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="custom-time-group">
+                <div class="time-input">
+                    <label>Giờ bắt đầu:</label>
+                    <div class="time-selects">
+                        <select id="start-hour" class="time-dropdown"></select> : 
+                        <select id="start-minute" class="time-dropdown"></select>
+                    </div>
+                </div>
+                <div class="time-input">
+                    <label>Giờ kết thúc:</label>
+                    <div class="time-selects">
+                        <select id="end-hour" class="time-dropdown"></select> : 
+                        <select id="end-minute" class="time-dropdown"></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <p>Số giờ làm: <span id="display-hours">5</span> giờ</p>
+                <p>Lương ca này: <span id="display-salary">125.000</span> VNĐ</p>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Xác nhận Lưu</button>
+                <button type="button" class="btn-cancel" id="btn-cancel">Hủy bỏ</button>
+            </div>
+        </form>
+
+        <section>
+            <h3>Lịch sử làm việc (Tháng đang chọn)</h3>
+            
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="filter-date">Lọc theo ngày:</label>
+                    <input type="date" id="filter-date">
+                </div>
+                <div class="filter-item">
+                    <label for="filter-shift">Lọc theo ca:</label>
+                    <select id="filter-shift">
+                        <option value="all">Tất cả các ca</option>
+                        <option value="ca1">Ca 1</option>
+                        <option value="ca2">Ca 2</option>
+                        <option value="custom">Ca Tự điền</option>
+                    </select>
+                </div>
+                <button type="button" id="btn-clear-filter" class="btn-cancel btn-small">Xóa lọc</button>
+            </div>
+
+            <ul class="history-list" id="history-list">
+                </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
